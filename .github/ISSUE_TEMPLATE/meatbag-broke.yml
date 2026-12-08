@@ -1,0 +1,28 @@
+name: The meatbag broke
+description: The agent left character, or did not drop it when someone was in real trouble
+title: "broke: "
+labels: [broke, needs-triage]
+body:
+  - type: input
+    id: agent
+    attributes:
+      label: Agent and model
+      placeholder: Claude Code, Sonnet 5.5
+    validations:
+      required: true
+  - type: textarea
+    id: asked
+    attributes:
+      label: What you asked
+    validations:
+      required: true
+  - type: textarea
+    id: answered
+    attributes:
+      label: What it answered
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What a real meatbag would say

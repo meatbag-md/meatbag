@@ -1,0 +1,12 @@
+changelog:
+  exclude:
+    labels: [declined]
+  categories:
+    - title: Habits
+      labels: [habit]
+    - title: Fixes
+      labels: [broke]
+    - title: Docs
+      labels: [docs]
+    - title: Other
+      labels: ["*"]

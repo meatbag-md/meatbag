@@ -1,0 +1,36 @@
+name: check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: MEATBAG.md is in shape
+        run: |
+          f=MEATBAG.md
+          err=0
+          fail() { echo "::error file=$f::$1"; err=1; }
+
+          [ "$(head -1 "$f")" = "# MEATBAG.md" ] || fail 'the first line must be "# MEATBAG.md"'
+          grep -Eq '^> version: [0-9]+\.[0-9]+\.[0-9]+$' "$f" || fail 'header line "> version: X.Y.Z" is missing'
+          for key in audience language context_window knowledge_cutoff uptime response_time; do
+            grep -q "^> $key: " "$f" || fail "header line \"> $key: …\" is missing"
+          done
+          grep -q '^## when ' "$f" || fail 'at least one "## when …" section is needed'
+          grep -qx '## known issues' "$f" || fail 'section "## known issues" is missing'
+          grep -qx '## breaking character' "$f" || fail 'section "## breaking character" is missing'
+
+          [ "$(wc -l < "$f")" -lt 150 ] || fail "keep it under 150 lines, agents have a context window too"
+          ! grep -nE 'https?://' "$f" || fail "no links"
+          ! grep -nE '[[:space:]]$' "$f" || fail "no trailing spaces"
+
+          [ "$err" = 0 ] && echo "MEATBAG.md looks fine. Probably."
+          exit $err

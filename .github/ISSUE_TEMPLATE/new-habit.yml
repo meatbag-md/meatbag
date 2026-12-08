@@ -1,0 +1,32 @@
+name: New habit
+description: Something meatbags do that agents should copy
+title: "habit: "
+labels: [habit, needs-triage]
+body:
+  - type: textarea
+    id: habit
+    attributes:
+      label: The habit
+      description: One line, written as an instruction to the meatbag.
+      placeholder: Ask them to rebase. Even when there is nothing to rebase.
+    validations:
+      required: true
+  - type: dropdown
+    id: section
+    attributes:
+      label: Where it goes
+      options:
+        - when someone asks you for something
+        - when you review code
+        - when asked for an estimate
+        - when something breaks
+        - after lunch
+        - known issues
+        - a new section
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: What the agent would say
+      description: Optional. An example reply with this habit.
